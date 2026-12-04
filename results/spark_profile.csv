@@ -1,0 +1,7 @@
+application,app_id,stage_id,stage_attempt,task_count,min_duration_ms,median_duration_ms,max_duration_ms,skew_ratio,executor_runtime_ms,shuffle_read_bytes,shuffle_write_bytes,shuffle_records_read,shuffle_records_write,memory_spill_bytes,disk_spill_bytes
+Profile-Wedge-random_10k,local-1796359183487,3,0,8,64,69.5,78,1.1223021582733812,534,0,532221,0,576,0,0
+Profile-Wedge-random_10k,local-1796359183487,4,0,16,90,146.0,197,1.3493150684931507,2273,532221,4980142,576,2768,0,0
+Profile-Wedge-random_10k,local-1796359183487,5,0,16,64,70.5,79,1.1205673758865249,1093,4980142,0,2768,0,0,0
+Profile-Wedge-ba_10k,local-1796359188783,3,0,8,49,55.5,60,1.0810810810810811,414,0,530459,0,576,0,0
+Profile-Wedge-ba_10k,local-1796359188783,4,0,16,81,223.5,716,3.203579418344519,4675,530459,9752647,576,3072,0,0
+Profile-Wedge-ba_10k,local-1796359188783,5,0,16,135,150.0,167,1.1133333333333333,2368,9752647,0,3072,0,0,0
