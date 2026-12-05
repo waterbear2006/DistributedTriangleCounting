@@ -1,0 +1,65 @@
+{
+  "started_utc": "2026-12-05T14:52:13.024454+00:00",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu_count": 8,
+  "master": "local[4]",
+  "repeats": 3,
+  "warmups": 1,
+  "partitions": [
+    4
+  ],
+  "variants": [
+    "wedge",
+    "legacy",
+    "messages",
+    "partitioned",
+    "optimized"
+  ],
+  "variant_options": {
+    "legacy": {
+      "construction": "joins",
+      "reuse_partitioner": false
+    },
+    "messages": {
+      "construction": "messages",
+      "reuse_partitioner": false
+    },
+    "partitioned": {
+      "construction": "joins",
+      "reuse_partitioner": true
+    },
+    "optimized": {
+      "construction": "messages",
+      "reuse_partitioner": true
+    }
+  },
+  "source_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/forward.py": "0217d96806c42a7fda061db5bb648a038b1308432c3dc79b30a151f05c596b45",
+    "src/optimization.py": "25bd9579f091120b0df6d58c440080c027d20d474cd167847067729a35989199",
+    "src/preprocess.py": "089ed5c764b9e48065918f3409f02bab4930a6db899322e4329afc08f1039da8",
+    "src/serial.py": "d4fe3770ff878e413c673a7111b2596a7cdac2c0a03df2cc9a8b03e43714ca42",
+    "src/utils.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wedge.py": "e8c59c3fec1fc2653292055288648bf128d2966b2996340af2e82e8e014b1972",
+    "experiments/analyze_event_log.py": "2fabcba23b4b863a4c55cfcf74d2361c0670574de73e32323d0ae1a15ea0370b",
+    "experiments/analyze_graph.py": "8c0c54b1b7e1e2b7f3c386247dd2899f6a69e573a8eb36c0e002e60091ed80f0",
+    "experiments/analyze_partitions.py": "cde118b399a2cf7d0d7df347ce3cd1f03a5c3701e52e007304d27978c04da4ae",
+    "experiments/benchmark.py": "2ba011530dada763dc7ce3ba110fe0b196d77913f6961bf0b598611b97349b0d",
+    "experiments/benchmark_optimization.py": "caab2b9790a56d266ad05e7e557fc5f6667f45e75a0747ee0308a780f854d1c3",
+    "experiments/generate_graph.py": "0561334838d1a8045ce379920613d4a1b042580c93d53b05b429d0d41b32a04a",
+    "experiments/member_b_metrics.py": "8281df3f37ebebe0d28027da24d628cb8873436ce339134b33d9506b1ff28a8e",
+    "experiments/prepare_member_b.py": "e427396f603d690f4c5aad318994873e5e179ba38486ff0d8f65951324537a4a",
+    "experiments/prepare_optimization.py": "bb54904a42cce58ef83f7894312ff6d67d653143e3e53fe68bd60541b90e8db7",
+    "experiments/profile_wedge.py": "40f61b125195e4a1b1506256f0bb62c8fe41bb59c7074666e1deb4bb3d379b89",
+    "experiments/run_member_b.py": "e3deeef461f77894c719ea222e8644e8bb249208644b73c3fe0278316f639e5c",
+    "experiments/summarize_member_b.py": "744ab629a40feda0be75743f160f9de8e493cef695ebfb5c7c9409fae40e96b4",
+    "experiments/verify_member_b_results.py": "0764f09dc3c0be5a853004e73cdd614ad36b9bfa023d8c6432c459618920155d"
+  },
+  "seed": 20261206,
+  "timing": "clean cached input to count; plan construction included; cache release excluded",
+  "spark_version": "3.5.3",
+  "completed_utc": "2026-12-05T14:53:49.940468+00:00",
+  "measured_runs": 15,
+  "configurations": 5
+}

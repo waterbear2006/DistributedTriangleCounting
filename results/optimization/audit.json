@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "configurations": 21,
+  "measured_runs": 63,
+  "failed_tasks": 0,
+  "tests": 31,
+  "suites": {
+    "pilot": {
+      "status": "PASS",
+      "configurations": 5,
+      "measured_runs": 15,
+      "task_records": 360,
+      "stage_records": 69,
+      "failed_tasks": 0,
+      "retried_stages": 0,
+      "checks": [
+        "serial triangle count",
+        "paired configurations/repetitions",
+        "runtime medians",
+        "Task/Stage/Run shuffle bytes",
+        "dataset SHA256",
+        "frozen source SHA256"
+      ]
+    },
+    "scale": {
+      "status": "PASS",
+      "configurations": 10,
+      "measured_runs": 30,
+      "task_records": 780,
+      "stage_records": 150,
+      "failed_tasks": 0,
+      "retried_stages": 0,
+      "checks": [
+        "serial triangle count",
+        "paired configurations/repetitions",
+        "runtime medians",
+        "Task/Stage/Run shuffle bytes",
+        "dataset SHA256",
+        "frozen source SHA256"
+      ]
+    },
+    "partitions": {
+      "status": "PASS",
+      "configurations": 6,
+      "measured_runs": 18,
+      "task_records": 336,
+      "stage_records": 63,
+      "failed_tasks": 0,
+      "retried_stages": 0,
+      "checks": [
+        "serial triangle count",
+        "paired configurations/repetitions",
+        "runtime medians",
+        "Task/Stage/Run shuffle bytes",
+        "dataset SHA256",
+        "frozen source SHA256"
+      ]
+    }
+  }
+}

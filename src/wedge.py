@@ -4,11 +4,11 @@ from time import perf_counter
 from pyspark import SparkConf, SparkContext
 
 
-def build_adjacency(edges):
+def build_adjacency(edges, partitions=None):
     """构建分布式邻接表。"""
     return edges.flatMap(
         lambda e: [(e[0], e[1]), (e[1], e[0])]
-    ).groupByKey()
+    ).groupByKey(partitions)
 
 
 def generate_wedges(record):
@@ -26,15 +26,17 @@ def build_edge_keys(edges):
     )
 
 
-def count_triangles(edges):
+def count_triangles(edges, partitions=None):
     """使用分布式 Wedge 算法统计三角形数量。"""
-    adjacency = build_adjacency(edges)
+    if partitions is not None and partitions < 1:
+        raise ValueError("partitions must be positive")
+    adjacency = build_adjacency(edges, partitions)
 
     wedges = adjacency.flatMap(generate_wedges)
 
     edge_keys = build_edge_keys(edges)
 
-    closed_wedges = wedges.join(edge_keys)
+    closed_wedges = wedges.join(edge_keys, partitions)
 
     return closed_wedges.count() // 3
 

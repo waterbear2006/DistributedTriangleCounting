@@ -1,0 +1,13 @@
+[
+  {
+    "name": "ba_40000",
+    "path": "data/optimization/ba_40000.txt",
+    "source": "synthetic",
+    "model": "ba",
+    "nodes": 40000,
+    "edges": 199975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "b15f0166be627acea3b39268e82acfd252102c871fd62329a30b7540f384c1e5"
+  }
+]

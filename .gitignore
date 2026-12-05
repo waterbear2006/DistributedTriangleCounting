@@ -21,3 +21,13 @@ derby.log
 
 # Logs
 *.log
+
+# Reproducible member-B environment and raw Spark logs (summaries are tracked)
+.venv-wsl/
+results/member_b/event_logs/
+results/member_b/**/event_logs/
+results/member_b/*.log
+results/member_b/smoke/
+triangle_src.zip
+results/optimization/**/event_logs/
+results/optimization/*.log

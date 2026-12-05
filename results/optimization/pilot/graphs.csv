@@ -1,0 +1,2 @@
+dataset,vertices,edges,triangles,serial_seconds,serial_samples,raw_edge_records,self_loops,ignored_records,duplicate_edges,max_degree,wedge_candidates,top_1pct_wedge_share,forward_candidates,max_forward_degree
+ba_10000,10000,49975,2488,0.22728990200000965,"[0.22728990200000965, 0.22787634799999523, 0.17412791600000332]",49975,0,0,0,470,1413623,0.604615233340148,104877,11

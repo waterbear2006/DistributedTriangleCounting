@@ -1,0 +1,200 @@
+[
+  {
+    "run_id": "measure:ba_40000-p2-wedge:r0",
+    "config_id": "ba_40000-p2-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 2,
+    "repeat": 0,
+    "triangles": 3685,
+    "seconds": 100.48561596400009
+  },
+  {
+    "run_id": "measure:ba_40000-p2-optimized:r0",
+    "config_id": "ba_40000-p2-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 2,
+    "repeat": 0,
+    "triangles": 3685,
+    "seconds": 3.2569788719999906
+  },
+  {
+    "run_id": "measure:ba_40000-p2-wedge:r1",
+    "config_id": "ba_40000-p2-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 2,
+    "repeat": 1,
+    "triangles": 3685,
+    "seconds": 100.969452177
+  },
+  {
+    "run_id": "measure:ba_40000-p2-optimized:r1",
+    "config_id": "ba_40000-p2-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 2,
+    "repeat": 1,
+    "triangles": 3685,
+    "seconds": 2.6413910139999643
+  },
+  {
+    "run_id": "measure:ba_40000-p2-wedge:r2",
+    "config_id": "ba_40000-p2-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 2,
+    "repeat": 2,
+    "triangles": 3685,
+    "seconds": 100.30440534599995
+  },
+  {
+    "run_id": "measure:ba_40000-p2-optimized:r2",
+    "config_id": "ba_40000-p2-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 2,
+    "repeat": 2,
+    "triangles": 3685,
+    "seconds": 2.474743229000069
+  },
+  {
+    "run_id": "measure:ba_40000-p4-optimized:r0",
+    "config_id": "ba_40000-p4-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 3685,
+    "seconds": 3.9075644960000773
+  },
+  {
+    "run_id": "measure:ba_40000-p4-wedge:r0",
+    "config_id": "ba_40000-p4-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 3685,
+    "seconds": 92.44761978999986
+  },
+  {
+    "run_id": "measure:ba_40000-p4-optimized:r1",
+    "config_id": "ba_40000-p4-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 3685,
+    "seconds": 2.6011580839999624
+  },
+  {
+    "run_id": "measure:ba_40000-p4-wedge:r1",
+    "config_id": "ba_40000-p4-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 3685,
+    "seconds": 88.78523422799981
+  },
+  {
+    "run_id": "measure:ba_40000-p4-wedge:r2",
+    "config_id": "ba_40000-p4-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 3685,
+    "seconds": 90.10488452000004
+  },
+  {
+    "run_id": "measure:ba_40000-p4-optimized:r2",
+    "config_id": "ba_40000-p4-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 3685,
+    "seconds": 3.5652152529999057
+  },
+  {
+    "run_id": "measure:ba_40000-p8-optimized:r0",
+    "config_id": "ba_40000-p8-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 8,
+    "repeat": 0,
+    "triangles": 3685,
+    "seconds": 4.473864423000123
+  },
+  {
+    "run_id": "measure:ba_40000-p8-wedge:r0",
+    "config_id": "ba_40000-p8-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 8,
+    "repeat": 0,
+    "triangles": 3685,
+    "seconds": 34.35359867200009
+  },
+  {
+    "run_id": "measure:ba_40000-p8-wedge:r1",
+    "config_id": "ba_40000-p8-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 8,
+    "repeat": 1,
+    "triangles": 3685,
+    "seconds": 31.43467814199994
+  },
+  {
+    "run_id": "measure:ba_40000-p8-optimized:r1",
+    "config_id": "ba_40000-p8-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 8,
+    "repeat": 1,
+    "triangles": 3685,
+    "seconds": 3.6386600910000197
+  },
+  {
+    "run_id": "measure:ba_40000-p8-wedge:r2",
+    "config_id": "ba_40000-p8-wedge",
+    "dataset": "ba_40000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 8,
+    "repeat": 2,
+    "triangles": 3685,
+    "seconds": 31.394604798000046
+  },
+  {
+    "run_id": "measure:ba_40000-p8-optimized:r2",
+    "config_id": "ba_40000-p8-optimized",
+    "dataset": "ba_40000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 8,
+    "repeat": 2,
+    "triangles": 3685,
+    "seconds": 4.280079317999935
+  }
+]

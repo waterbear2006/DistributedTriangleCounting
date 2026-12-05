@@ -1,0 +1,70 @@
+[
+  {
+    "name": "random_1000",
+    "path": "data/member_b/random_1000.txt",
+    "source": "synthetic",
+    "model": "random",
+    "nodes": 1000,
+    "edges": 4975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "e5296dd634ed1a091e65a0c05a40af4aa82581274444bc995a5a98574fbf3b78",
+    "bytes": 38755
+  },
+  {
+    "name": "ba_1000",
+    "path": "data/member_b/ba_1000.txt",
+    "source": "synthetic",
+    "model": "ba",
+    "nodes": 1000,
+    "edges": 4975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "b29fd1f72d0f441452de0315eb6d90c7e2cb2386d8132802e00a545078d01f59",
+    "bytes": 35974
+  },
+  {
+    "name": "random_10000",
+    "path": "data/member_b/random_10000.txt",
+    "source": "synthetic",
+    "model": "random",
+    "nodes": 10000,
+    "edges": 49975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "6fac039596c429d4c178e4ecb9e2dd27e2c6ff04b5f3c6ab71e198fbe37d192c",
+    "bytes": 488698
+  },
+  {
+    "name": "ba_10000",
+    "path": "data/member_b/ba_10000.txt",
+    "source": "synthetic",
+    "model": "ba",
+    "nodes": 10000,
+    "edges": 49975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "581e25c562c2f45583c90b19c7ed1051b3c9a20f8225f91c0ccf56b871c2fa85",
+    "bytes": 455663
+  },
+  {
+    "name": "hotspot",
+    "path": "data/member_b/hotspot.txt",
+    "source": "synthetic",
+    "model": "K(80,240)+cycle(240); IDs multiplied by 8",
+    "expected_triangles": 19200,
+    "sha256": "483d9b87c0b191986d28d3d4c7c7a3bb5a67c3656585d4f919db524b833fa5d8",
+    "bytes": 167910
+  },
+  {
+    "name": "ca-GrQc",
+    "path": "data/member_b/ca-GrQc.txt",
+    "source": "https://snap.stanford.edu/data/ca-GrQc.txt.gz",
+    "page": "https://snap.stanford.edu/data/ca-GrQc.html",
+    "model": "arXiv collaboration network",
+    "expected_triangles": 48260,
+    "compressed_sha256": "a254442cdf5d684712578b630c2e0d7543518ab154ef2341cabb607572ce7230",
+    "sha256": "f8ce6e931e068b878044b783da99ef603f566c87bcbce7991cd53720879f1660",
+    "bytes": 351704
+  }
+]

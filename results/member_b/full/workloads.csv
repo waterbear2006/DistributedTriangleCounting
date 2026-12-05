@@ -1,0 +1,24 @@
+config_id,dataset,algorithm,cores,partitions,ordering,trim,cache,skew,salts,chunk_size,forward_wedges,request_records,probe_entries,matched_requests,target_records,max_forward_degree,probe_partition_max_mean,partition_probe_entries
+c1-00-ba_10000-forward,ba_10000,forward,1,8,degree,True,True,False,4,256,104877,39984,104877,39792,9991,11,1.0342391668501307,"[12882, 13113, 13199, 12742, 13098, 13506, 12967, 12964]"
+c1-01-ba_10000-wedge,ba_10000,wedge,1,8,degree,True,True,False,4,256,,,,,,,,
+c2-00-ba_10000-forward,ba_10000,forward,2,8,degree,True,True,False,4,256,104877,39984,104877,39792,9991,11,1.0342391668501307,"[12882, 13113, 13199, 12742, 13098, 13506, 12967, 12964]"
+c2-01-ba_10000-wedge,ba_10000,wedge,2,8,degree,True,True,False,4,256,,,,,,,,
+c4-00-ba_1000-wedge,ba_1000,wedge,4,8,degree,True,True,False,4,256,,,,,,,,
+c4-01-ba_10000-forward,ba_10000,forward,4,8,degree,True,True,False,4,256,104877,39984,104877,39792,9991,11,1.0342391668501307,"[12882, 13113, 13199, 12742, 13098, 13506, 12967, 12964]"
+c4-02-ba_10000-forward,ba_10000,forward,4,8,degree,True,False,False,4,256,104877,39984,104877,39792,9991,11,1.0342391668501307,"[12882, 13113, 13199, 12742, 13098, 13506, 12967, 12964]"
+c4-03-random_10000-wedge,random_10000,wedge,4,8,degree,True,True,False,4,256,,,,,,,,
+c4-04-ba_10000-wedge,ba_10000,wedge,4,8,degree,True,True,False,4,256,,,,,,,,
+c4-05-random_1000-forward,random_1000,forward,4,8,degree,True,True,False,4,256,12098,4011,12098,3817,964,9,1.1244707874682474,"[1443, 1422, 1450, 1450, 1426, 1660, 1506, 1453]"
+c4-06-hotspot-forward,hotspot,forward,4,8,degree,True,True,False,4,32,777601,19200,777601,240,240,82,8.0,"[19201, 0, 0, 0, 0, 0, 0, 0]"
+c4-07-ba_10000-forward,ba_10000,forward,4,4,degree,True,True,False,4,256,104877,39984,104877,39792,9991,11,1.0191919288606408,"[25980, 26619, 26166, 25706]"
+c4-08-ba_1000-forward,ba_1000,forward,4,8,degree,True,True,False,4,256,10509,3978,10509,3939,997,10,1.1590756544251606,"[1346, 1324, 1271, 1234, 1405, 1511, 1237, 1101]"
+c4-09-random_1000-wedge,random_1000,wedge,4,8,degree,True,True,False,4,256,,,,,,,,
+c4-10-ba_10000-forward,ba_10000,forward,4,16,degree,True,True,False,4,256,104877,39984,104877,39792,9991,11,1.0408247264791186,"[6504, 6492, 6581, 6373, 6302, 6744, 6458, 6361, 6378, 6621, 6618, 6369, 6796, 6762, 6509, 6603]"
+c4-11-random_10000-forward,random_10000,forward,4,8,degree,True,True,False,4,256,123283,40355,123283,37952,9620,11,1.0193371091524515,"[14655, 14782, 15106, 14556, 15208, 14878, 15069, 15102]"
+c4-12-hotspot-forward,hotspot,forward,4,8,degree,True,True,True,4,32,777601,34560,777601,720,960,82,3.1998333420134366,"[0, 7680, 7680, 0, 3841, 0, 0, 0]"
+c4-13-ba_10000-forward,ba_10000,forward,4,2,degree,True,True,False,4,256,104877,39984,104877,39792,9991,11,1.0017133941476581,"[52146, 52325]"
+c4-14-ba_10000-forward,ba_10000,forward,4,8,id,True,True,False,4,256,1068140,42806,1068140,33576,7169,465,1.0569533584500432,"[121410, 128995, 126376, 131891, 121401, 126429, 120629, 121142]"
+c4-15-ca-GrQc-wedge,ca-GrQc,wedge,4,8,degree,True,True,False,4,256,,,,,,,,
+c4-16-ba_10000-forward,ba_10000,forward,4,8,degree,True,True,True,4,32,104877,39984,104877,39792,39964,11,1.0258923529017623,"[13262, 12999, 13024, 12977, 12704, 13397, 13118, 12990]"
+c4-17-ba_10000-forward,ba_10000,forward,4,8,degree,False,True,False,4,256,104877,49975,259729,49238,9991,11,1.0611348421311801,"[33940, 33446, 32820, 29863, 31855, 32758, 31078, 30117]"
+c4-18-ca-GrQc-forward,ca-GrQc,forward,4,8,degree,True,True,False,4,256,51700,9677,51700,9518,4807,43,1.2931617618473739,"[6287, 3958, 6107, 6993, 7675, 8316, 5409, 6701]"

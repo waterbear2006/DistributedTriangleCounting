@@ -1,0 +1,10 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 22:34:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                {"duplicate_edges": 14484, "edge": 28968, "ignored": 4, "self_loop": 12, "unique_edges": 14484}
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 22:34:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                Preprocess: edges=14484, seconds=1.786679
+Forward: triangles=48260, seconds=1.966014
+{"active_sources": 4807, "forward_wedges": 51700, "max_forward_degree": 43, "oriented_edges": 14484, "probe_entries": 51700, "request_records": 9677}

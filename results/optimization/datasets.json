@@ -1,0 +1,63 @@
+[
+  {
+    "name": "ba_10000",
+    "path": "data/member_b/ba_10000.txt",
+    "source": "synthetic",
+    "nodes": 10000,
+    "k": 5,
+    "seed": 42,
+    "sha256": "581e25c562c2f45583c90b19c7ed1051b3c9a20f8225f91c0ccf56b871c2fa85"
+  },
+  {
+    "name": "ba_40000",
+    "path": "data/optimization/ba_40000.txt",
+    "source": "synthetic",
+    "model": "ba",
+    "nodes": 40000,
+    "edges": 199975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "b15f0166be627acea3b39268e82acfd252102c871fd62329a30b7540f384c1e5"
+  },
+  {
+    "name": "ba_100000",
+    "path": "data/optimization/ba_100000.txt",
+    "source": "synthetic",
+    "model": "ba",
+    "nodes": 100000,
+    "edges": 499975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "4c850a4c78c33479c7ea35c51e7218b09655a9918d500698aa9757193ed3f1fb"
+  },
+  {
+    "name": "random_100000",
+    "path": "data/optimization/random_100000.txt",
+    "source": "synthetic",
+    "model": "random",
+    "nodes": 100000,
+    "edges": 499975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "76f648e6cb219ce77afd017dcecc3e8d436f98e4d7645f8cfd6665a4c3fa5998"
+  },
+  {
+    "name": "ba_200000",
+    "path": "data/optimization/ba_200000.txt",
+    "source": "synthetic",
+    "model": "ba",
+    "nodes": 200000,
+    "edges": 999975,
+    "k": 5,
+    "seed": 42,
+    "sha256": "7f8b7b45c367ad42ef755cb44a071c3486c8a1f21fa3abafbefd659edb33553e"
+  },
+  {
+    "name": "email-Enron",
+    "path": "data/optimization/email-Enron.txt",
+    "source": "https://snap.stanford.edu/data/email-Enron.txt.gz",
+    "expected_triangles": 727044,
+    "compressed_sha256": "55cfead79b1f0161786179a48796c2a119bd7026a246238b257b6be9d8b69b68",
+    "sha256": "ea392d7a4cc24e0d43c16b078939e92aeb2950b6bbb14605dd31856a27273a82"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "configurations": 23,
+  "measured_runs": 69,
+  "task_records": 3954,
+  "stage_records": 342,
+  "failed_tasks": 0,
+  "retried_stages": 0,
+  "checked": [
+    "triangle counts",
+    "repetitions",
+    "task/stage/run byte totals",
+    "runtime medians",
+    "dataset SHA256",
+    "measurement source SHA256"
+  ]
+}

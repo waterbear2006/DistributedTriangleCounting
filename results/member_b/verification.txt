@@ -1,0 +1,37 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 22:33:00 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+test_all_optimization_combinations (test_forward.TestForward) ... ok
+test_diagnostics_and_cache_release (test_forward.TestForward) ... ok
+test_distributed_text_preprocessing (test_forward.TestForward) ... ok
+test_graph_families (test_forward.TestForward) ... ok
+test_logical_load_matches_actual_join_partitions (test_forward.TestForward) ... ok
+test_partitions_and_large_ids (test_forward.TestForward) ... ok
+test_chunks_preserve_probes (test_forward.TestTaskSplitting) ... ok
+test_invalid_options (test_forward.TestTaskSplitting) ... ok
+test_keep_failed_task_cost (test_member_b_metrics.TestEventMetrics) ... ok
+test_real_bytes_and_stage_time (test_member_b_metrics.TestEventMetrics) ... ok
+test_reject_incomplete_or_failed_jobs (test_member_b_metrics.TestEventMetrics) ... ok
+test_id_bounds_and_types (test_preprocess.TestPreprocess) ... ok
+test_invalid_records (test_preprocess.TestPreprocess) ... ok
+test_simple_graph_contract (test_preprocess.TestPreprocess) ... ok
+test_snap_records (test_preprocess.TestPreprocess) ... ok
+test_build_adjacency (test_serial.TestSerial) ... ok
+test_complete_graph (test_serial.TestSerial) ... ok
+test_empty_graph (test_serial.TestSerial) ... ok
+test_shared_edge (test_serial.TestSerial) ... ok
+test_single_edge (test_serial.TestSerial) ... ok
+test_single_triangle (test_serial.TestSerial) ... ok
+test_star_graph (test_serial.TestSerial) ... ok
+test_complete_graph (test_wedge.TestWedge) ... ok
+test_disconnected_graph (test_wedge.TestWedge) ... ok
+test_empty_graph (test_wedge.TestWedge) ... ok
+test_shared_edge (test_wedge.TestWedge) ... ok
+test_single_edge (test_wedge.TestWedge) ... ok
+test_single_triangle (test_wedge.TestWedge) ... ok
+test_star_graph (test_wedge.TestWedge) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 65.527s
+
+OK

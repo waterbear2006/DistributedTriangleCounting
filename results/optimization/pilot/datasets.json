@@ -1,0 +1,11 @@
+[
+  {
+    "name": "ba_10000",
+    "path": "data/member_b/ba_10000.txt",
+    "source": "synthetic",
+    "nodes": 10000,
+    "k": 5,
+    "seed": 42,
+    "sha256": "581e25c562c2f45583c90b19c7ed1051b3c9a20f8225f91c0ccf56b871c2fa85"
+  }
+]

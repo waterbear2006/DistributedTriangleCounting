@@ -1,0 +1,167 @@
+[
+  {
+    "run_id": "measure:ba_10000-p4-partitioned:r0",
+    "config_id": "ba_10000-p4-partitioned",
+    "dataset": "ba_10000",
+    "variant": "partitioned",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 2488,
+    "seconds": 3.773394288999981
+  },
+  {
+    "run_id": "measure:ba_10000-p4-wedge:r0",
+    "config_id": "ba_10000-p4-wedge",
+    "dataset": "ba_10000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 2488,
+    "seconds": 10.996771056
+  },
+  {
+    "run_id": "measure:ba_10000-p4-legacy:r0",
+    "config_id": "ba_10000-p4-legacy",
+    "dataset": "ba_10000",
+    "variant": "legacy",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 2488,
+    "seconds": 3.6861177379999788
+  },
+  {
+    "run_id": "measure:ba_10000-p4-messages:r0",
+    "config_id": "ba_10000-p4-messages",
+    "dataset": "ba_10000",
+    "variant": "messages",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 2488,
+    "seconds": 1.9299638159999972
+  },
+  {
+    "run_id": "measure:ba_10000-p4-optimized:r0",
+    "config_id": "ba_10000-p4-optimized",
+    "dataset": "ba_10000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 0,
+    "triangles": 2488,
+    "seconds": 1.8550738810000098
+  },
+  {
+    "run_id": "measure:ba_10000-p4-optimized:r1",
+    "config_id": "ba_10000-p4-optimized",
+    "dataset": "ba_10000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 2488,
+    "seconds": 2.3528641400000083
+  },
+  {
+    "run_id": "measure:ba_10000-p4-legacy:r1",
+    "config_id": "ba_10000-p4-legacy",
+    "dataset": "ba_10000",
+    "variant": "legacy",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 2488,
+    "seconds": 3.407529342999993
+  },
+  {
+    "run_id": "measure:ba_10000-p4-messages:r1",
+    "config_id": "ba_10000-p4-messages",
+    "dataset": "ba_10000",
+    "variant": "messages",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 2488,
+    "seconds": 1.597198474999999
+  },
+  {
+    "run_id": "measure:ba_10000-p4-partitioned:r1",
+    "config_id": "ba_10000-p4-partitioned",
+    "dataset": "ba_10000",
+    "variant": "partitioned",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 2488,
+    "seconds": 3.2063705260000006
+  },
+  {
+    "run_id": "measure:ba_10000-p4-wedge:r1",
+    "config_id": "ba_10000-p4-wedge",
+    "dataset": "ba_10000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 1,
+    "triangles": 2488,
+    "seconds": 8.928022520000013
+  },
+  {
+    "run_id": "measure:ba_10000-p4-optimized:r2",
+    "config_id": "ba_10000-p4-optimized",
+    "dataset": "ba_10000",
+    "variant": "optimized",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 2488,
+    "seconds": 1.4937313000000074
+  },
+  {
+    "run_id": "measure:ba_10000-p4-messages:r2",
+    "config_id": "ba_10000-p4-messages",
+    "dataset": "ba_10000",
+    "variant": "messages",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 2488,
+    "seconds": 1.7724411560000135
+  },
+  {
+    "run_id": "measure:ba_10000-p4-legacy:r2",
+    "config_id": "ba_10000-p4-legacy",
+    "dataset": "ba_10000",
+    "variant": "legacy",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 2488,
+    "seconds": 3.378317750000008
+  },
+  {
+    "run_id": "measure:ba_10000-p4-partitioned:r2",
+    "config_id": "ba_10000-p4-partitioned",
+    "dataset": "ba_10000",
+    "variant": "partitioned",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 2488,
+    "seconds": 3.039982597000005
+  },
+  {
+    "run_id": "measure:ba_10000-p4-wedge:r2",
+    "config_id": "ba_10000-p4-wedge",
+    "dataset": "ba_10000",
+    "variant": "wedge",
+    "cores": 4,
+    "partitions": 4,
+    "repeat": 2,
+    "triangles": 2488,
+    "seconds": 9.941534304999976
+  }
+]

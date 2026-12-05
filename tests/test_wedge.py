@@ -77,6 +77,13 @@ class TestWedge(unittest.TestCase):
         ]
         self.check_graph(edges, 2)
 
+    def test_explicit_partitions(self):
+        from src.wedge import build_adjacency as spark_adjacency
+        edges = self.sc.parallelize(list(combinations(range(5), 2)), 3)
+        for partitions in [1, 3, 5]:
+            self.assertEqual(spark_adjacency(edges, partitions).getNumPartitions(), partitions)
+            self.assertEqual(spark_count(edges, partitions), 10)
+
 
 if __name__ == "__main__":
     unittest.main()
