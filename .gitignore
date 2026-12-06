@@ -31,3 +31,4 @@ results/member_b/smoke/
 triangle_src.zip
 results/optimization/**/event_logs/
 results/optimization/*.log
+results/parallel/**/event_logs/

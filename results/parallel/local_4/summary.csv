@@ -1,0 +1,2 @@
+config_id,dataset,variant,cores,partitions,triangles,repeats,seconds,min_seconds,max_seconds,shuffle_read_bytes,shuffle_write_bytes,task_count,stage_count,max_stage_skew,failed_tasks,retried_stages,speedup_vs_legacy,speedup_vs_wedge
+ba_100000-p8-optimized,ba_100000,optimized,4,8,4655,3,2.5930754459998298,2.551617085000089,2.8189068029998907,18466335,18466335,32,4,1.164804469273743,0,0,,

@@ -1,0 +1,4 @@
+run_id,config_id,dataset,variant,cores,partitions,repeat,triangles,seconds,executor_runtime_ms,shuffle_read_bytes,shuffle_write_bytes,memory_spill_bytes,disk_spill_bytes,task_count,stage_count,failed_tasks,max_stage_skew,retried_stages,app_id
+measure:ba_100000-p8-optimized:r0,ba_100000-p8-optimized,ba_100000,optimized,4,8,0,4655,2.8189068029998907,10083,18466335,18466335,0,0,32,4,0,1.1834750911300123,0,local-1796548424166
+measure:ba_100000-p8-optimized:r1,ba_100000-p8-optimized,ba_100000,optimized,4,8,1,4655,2.5930754459998298,9301,18466335,18466335,0,0,32,4,0,1.164804469273743,0,local-1796548424166
+measure:ba_100000-p8-optimized:r2,ba_100000-p8-optimized,ba_100000,optimized,4,8,2,4655,2.551617085000089,9253,18466335,18466335,0,0,32,4,0,1.1424581005586592,0,local-1796548424166

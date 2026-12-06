@@ -1,0 +1,35 @@
+[
+  {
+    "run_id": "measure:ba_100000-p8-optimized:r0",
+    "config_id": "ba_100000-p8-optimized",
+    "dataset": "ba_100000",
+    "variant": "optimized",
+    "cores": 1,
+    "partitions": 8,
+    "repeat": 0,
+    "triangles": 4655,
+    "seconds": 8.402959065000005
+  },
+  {
+    "run_id": "measure:ba_100000-p8-optimized:r1",
+    "config_id": "ba_100000-p8-optimized",
+    "dataset": "ba_100000",
+    "variant": "optimized",
+    "cores": 1,
+    "partitions": 8,
+    "repeat": 1,
+    "triangles": 4655,
+    "seconds": 8.320104793999917
+  },
+  {
+    "run_id": "measure:ba_100000-p8-optimized:r2",
+    "config_id": "ba_100000-p8-optimized",
+    "dataset": "ba_100000",
+    "variant": "optimized",
+    "cores": 1,
+    "partitions": 8,
+    "repeat": 2,
+    "triangles": 4655,
+    "seconds": 8.209257363999996
+  }
+]
