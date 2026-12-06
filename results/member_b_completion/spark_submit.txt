@@ -1,0 +1,85 @@
+26/12/06 18:14:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/06 18:14:57 INFO SparkContext: Running Spark version 3.5.3
+26/12/06 18:14:57 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/06 18:14:57 INFO SparkContext: Java version 17.0.21.1
+26/12/06 18:14:57 INFO ResourceUtils: ==============================================================
+26/12/06 18:14:57 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/06 18:14:57 INFO ResourceUtils: ==============================================================
+26/12/06 18:14:57 INFO SparkContext: Submitted application: TriangleCountingCLI
+26/12/06 18:14:57 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/06 18:14:57 INFO ResourceProfile: Limiting resource is cpu
+26/12/06 18:14:57 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/06 18:14:57 INFO SecurityManager: Changing view acls to: lwj
+26/12/06 18:14:57 INFO SecurityManager: Changing modify acls to: lwj
+26/12/06 18:14:57 INFO SecurityManager: Changing view acls groups to: 
+26/12/06 18:14:57 INFO SecurityManager: Changing modify acls groups to: 
+26/12/06 18:14:57 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: lwj; groups with view permissions: EMPTY; users with modify permissions: lwj; groups with modify permissions: EMPTY
+26/12/06 18:14:57 INFO Utils: Successfully started service 'sparkDriver' on port 46187.
+26/12/06 18:14:58 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 18:14:58 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 18:14:58 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/06 18:14:58 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/06 18:14:58 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 18:14:58 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-1947915a-dcaf-4e6e-9af5-e0eae8c2fd63
+26/12/06 18:14:58 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/06 18:14:58 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 18:14:58 INFO SparkContext: Added file file:///mnt/d/DistributedTriangleCounting/triangle_src.zip at file:///mnt/d/DistributedTriangleCounting/triangle_src.zip with timestamp 1796552097434
+26/12/06 18:14:58 INFO Utils: Copying /mnt/d/DistributedTriangleCounting/triangle_src.zip to /tmp/spark-d9bca66a-4005-4dd5-b014-dac1517928dc/userFiles-82aa09ae-2d3c-4b04-88cf-2f4569df1f71/triangle_src.zip
+26/12/06 18:14:58 INFO Executor: Starting executor ID driver on host localhost
+26/12/06 18:14:58 INFO Executor: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/06 18:14:58 INFO Executor: Java version 17.0.21.1
+26/12/06 18:14:58 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/06 18:14:58 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@6641101 for default.
+26/12/06 18:14:58 INFO Executor: Fetching file:///mnt/d/DistributedTriangleCounting/triangle_src.zip with timestamp 1796552097434
+26/12/06 18:14:58 INFO Utils: /mnt/d/DistributedTriangleCounting/triangle_src.zip has been previously copied to /tmp/spark-d9bca66a-4005-4dd5-b014-dac1517928dc/userFiles-82aa09ae-2d3c-4b04-88cf-2f4569df1f71/triangle_src.zip
+26/12/06 18:14:58 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46225.
+26/12/06 18:14:58 INFO NettyBlockTransferService: Server created on localhost:46225
+26/12/06 18:14:58 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/06 18:14:58 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 46225, None)
+26/12/06 18:14:58 INFO BlockManagerMasterEndpoint: Registering block manager localhost:46225 with 434.4 MiB RAM, BlockManagerId(driver, localhost, 46225, None)
+26/12/06 18:14:58 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 46225, None)
+26/12/06 18:14:58 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 46225, None)
+{
+  "schema_version": 1,
+  "input": "tests/fixtures/dirty_triangles.txt",
+  "algorithm": "forward",
+  "invalid_policy": "error",
+  "timing_scope": "algorithm from cleaned input; excludes warmup and cache release",
+  "parallel_metrics_note": "null: use benchmark_parallel for a matched local[1] baseline",
+  "forward_options": {
+    "partitions": 2,
+    "ordering": "degree",
+    "trim": true,
+    "cache": true,
+    "skew": false,
+    "salts": 4,
+    "chunk_size": 256,
+    "construction": "messages",
+    "reuse_partitioner": true
+  },
+  "results": [
+    {
+      "triangles": 2,
+      "repeats": 1,
+      "warmups": 0,
+      "seconds": 2.0529521590000286,
+      "min_seconds": 2.0529521590000286,
+      "max_seconds": 2.0529521590000286,
+      "samples_seconds": [
+        2.0529521590000286
+      ],
+      "throughput_edges_per_second": 2.4355170567810247,
+      "serial_speedup": null,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "forward",
+      "master": "local[1]",
+      "partitions": 2,
+      "edges": 5,
+      "vertices": 4
+    }
+  ],
+  "spark_preprocessing_seconds": 3.3291148249999765,
+  "graph_statistics_seconds": 0.6905661520000308,
+  "spark_version": "3.5.3"
+}

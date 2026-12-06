@@ -1,0 +1,49 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 18:09:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2][Stage 0:=============================>                             (1 + 1) / 2]                                                                                [Stage 14:=============================>                            (2 + 2) / 4][Stage 14:===========================================>              (3 + 1) / 4]                                                                                {
+  "schema_version": 1,
+  "input": "tests/fixtures/dirty_triangles.txt",
+  "algorithm": "forward",
+  "invalid_policy": "error",
+  "timing_scope": "algorithm from cleaned input; excludes warmup and cache release",
+  "parallel_metrics_note": "null: use benchmark_parallel for a matched local[1] baseline",
+  "forward_options": {
+    "partitions": 2,
+    "ordering": "degree",
+    "trim": true,
+    "cache": true,
+    "skew": false,
+    "salts": 4,
+    "chunk_size": 256,
+    "construction": "joins",
+    "reuse_partitioner": false
+  },
+  "results": [
+    {
+      "triangles": 2,
+      "repeats": 3,
+      "warmups": 1,
+      "seconds": 2.2009029499999997,
+      "min_seconds": 2.1645523489999974,
+      "max_seconds": 2.772318722999998,
+      "samples_seconds": [
+        2.772318722999998,
+        2.1645523489999974,
+        2.2009029499999997
+      ],
+      "throughput_edges_per_second": 2.271794855834057,
+      "serial_speedup": null,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "forward",
+      "master": "local[2]",
+      "partitions": 2,
+      "edges": 5,
+      "vertices": 4
+    }
+  ],
+  "spark_preprocessing_seconds": 2.172431436,
+  "graph_statistics_seconds": 0.460732084,
+  "spark_version": "3.5.3"
+}

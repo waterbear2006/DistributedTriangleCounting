@@ -1,0 +1,77 @@
+{
+  "base_commit": "7e05d88",
+  "tests_passed": 40,
+  "tests_seconds": 121.911,
+  "cli_checks": {
+    "serial_without_spark": {
+      "algorithms": [
+        "serial"
+      ],
+      "counts": [
+        2
+      ],
+      "masters": [
+        null
+      ]
+    },
+    "cli_all": {
+      "algorithms": [
+        "serial",
+        "wedge",
+        "forward"
+      ],
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "masters": [
+        null,
+        "local[2]",
+        "local[2]"
+      ]
+    },
+    "cli_legacy": {
+      "algorithms": [
+        "forward"
+      ],
+      "counts": [
+        2
+      ],
+      "masters": [
+        "local[2]"
+      ]
+    },
+    "spark_submit": {
+      "algorithms": [
+        "forward"
+      ],
+      "counts": [
+        2
+      ],
+      "masters": [
+        "local[1]"
+      ]
+    }
+  },
+  "source_and_document_sha256": {
+    "docs/member_b_design.md": "f0f0d14ce5485c0ecd18e8d79be55b70164d4557c8b26af194354750f70eaa49",
+    "docs/member_b_findings.md": "75c6a830d29dbc12c78371ebc4eb36bb2036dc76c737ea5c3f43ff6fec144074",
+    "docs/optimization_algorithm_chapter.md": "b4e4ece2fecb724992bd25cb77f9f05e93aa357e330b22e28cfff84e6209fae6",
+    "docs/reproduce.md": "8bba311ce7cd79bb9fcd8c82192b3e9d2f2a72868bdf22394a9ad284f46e558c",
+    "main.py": "28d60e939b30c27fdd0b645ff693f5ca5566c2c0ef2ebf5b41350b57f00be3e4",
+    "README.md": "12c2c784701a00320cef2bb1f9fbf1f19975fed2c1cda30041a3276b526c799b",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/__main__.py": "fb5dc27f62647aadb023a514339eeb0e03e91dbc4a93eaae199bbbe53fc97803",
+    "src/cli.py": "07dc458a943eb106eb4e7a88cdf422c3b414a20e60f2df76ced8f7c818549c51",
+    "src/forward.py": "0217d96806c42a7fda061db5bb648a038b1308432c3dc79b30a151f05c596b45",
+    "src/optimization.py": "25bd9579f091120b0df6d58c440080c027d20d474cd167847067729a35989199",
+    "src/preprocess.py": "089ed5c764b9e48065918f3409f02bab4930a6db899322e4329afc08f1039da8",
+    "src/serial.py": "d4fe3770ff878e413c673a7111b2596a7cdac2c0a03df2cc9a8b03e43714ca42",
+    "src/utils.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wedge.py": "e8c59c3fec1fc2653292055288648bf128d2966b2996340af2e82e8e014b1972",
+    "tests/fixtures/dirty_triangles.txt": "ec85105a206eacc8dae4dd6fe98e7047255b782b81b0b1333d42f812ccc9cba4",
+    "tests/test_cli.py": "41f17630e03ddddb0d41a051ab739595eb81425b6ecf2d18131e1d9057465d4d"
+  },
+  "note": "CLI smoke checks only; historical benchmark datasets and results were not modified."
+}

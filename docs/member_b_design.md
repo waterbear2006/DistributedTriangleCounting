@@ -1,164 +1,92 @@
-# 成员 B：Forward 算法、优化设计与实验说明
+# 最新 Forward 优化原理与工程实现
 
-## 1. 工作范围
+本文对应当前 src/forward.py、src/optimization.py 和 src/cli.py。
+[课程报告章节](optimization_algorithm_chapter.md)给出完整推导；[复现说明](reproduce.md)给出命令。
 
-沿用仓库的 Python/PySpark RDD 路线，完成图预处理、Forward 实现、节点排序与边定向、
-候选量和 Shuffle 分析、独立开关的消融实验，以及与成员 A 的 Wedge 基线对比。
-本次不迁移 Scala，不修改成员 A 的核心计数算法和历史 CSV。
+## 输入与正确性
 
-## 2. 输入与输出契约
+输入必须已去自环、规范化、去重。rank(u)=(d(u),u) 是严格全序，F(u) 为 rank 更大的邻居。
+T = Σ_(u→v) |F(u)∩F(v)|。三角形 a<b<c 只在 a→b 求交时发现 c，所以不用除以3。
+Python int 不会发生固定宽度整数溢出。直接调用算法函数必须自己满足清洗契约，统一入口会自动清洗。
 
-输入为无向边列表，每条有效记录有两个有符号 64 位整数节点 ID。
-`preprocess` 对每条边执行 `(u,v) -> (min(u,v),max(u,v))`，去除 `u=v` 后再 `distinct`。
-先清洗、后运行算法；不要把脏数据直接传给 `ForwardPlan` 或现有 Wedge 算法。
+## 变体映射
 
-空图、负 ID、大 ID、重复边、反向重复、不同分区均纳入测试。
-Python 的 `int` 是任意精度整数，计数不会发生 32 位或 64 位整数溢出；节点 ID 的输入范围仍显式限制为 signed 64-bit。
-边列表不能保存孤立节点。本次 SNAP 中仅通过自环出现的节点被清洗后删除，所以有效节点数可能小于网页原始节点数；三角形数不受影响。
+| variant | construction | reuse_partitioner |
+| --- | --- | --- |
+| legacy | joins | false |
+| messages | messages | false |
+| partitioned | joins | true |
+| optimized（当前默认） | messages | true |
 
-解析采用严格模式，非法记录带截断后的原文抛出异常。预处理 CLI 可显式选择跳过模式并输出跳过数量。
-分布式清洗的统计只收集最多四种状态计数，绝不 `collect` 整张图。
+results/member_b/full 为初始 legacy；experiments.run_member_b 已显式固定历史路径。
+其他优化开关独立，四个名字只设置上表两个参数。
 
-## 3. Forward 原理与不重不漏证明
+## Messages：两轮聚合替换端点度数 Join
 
-对清洗后的图 G=(V,E)，定义 `rank(u)=(degree(u),u)`，用字典序比较。
-每条无向边只保留从较小 rank 指向较大 rank 的方向，定义 `F(u)={v | u -> v}`。
-
-计数公式：
-
-```text
-T = Σ_(u -> v) |F(u) ∩ F(v)|
-```
-
-任取一个三角形，按全序写成 `a < b < c`，定向边必然是 `a->b, a->c, b->c`。
-只有检查 `a->b` 时，`c` 同时属于 `F(a)` 和 `F(b)`。检查另外两条边不可能再次发现这个三角形。
-因此每个三角形恰好出现一次，最后不除以 3；反过来，任意交集元素都对应三条真实边，不会凭空计数。
-
-ID-only 顺序同样是严格全序，所以关闭度数排序不会破坏正确性，只改变计算量。
-这也允许把“定向消除重复”和“度数排序减少候选”区分开来：Wedge 是无定向基线，ID Forward 是仅定向对照，degree Forward 再加入度数优化。
-
-## 4. RDD 执行流程
+旧流程：degree reduce → Join degree(u) → 换键 → Join degree(v) → 定向 → 聚合 F(u)。
+新流程：
 
 ```text
-clean edges (u,v)
-  ├─ flatMap endpoints -> reduceByKey -> degrees (u,degree(u))
-  └─ join degree(u) -> re-key by v -> join degree(v)
-       -> orient by (degree,ID)
-       -> combineByKey -> sort forward neighbors by rank -> F(u)
-            ├─ requests: (v, candidate IDs from F(u))
-            └─ targets:  (v, frozenset(F(v)))
-                 -> join by target (or salted target)
-                 -> streaming membership checks -> sum
+clean edges
+  → 双向邻接记录
+  → combineByKey 得到 N(u)，d(u)=len(N(u))
+  → 向每个邻居 v 发送 (d(u),u)
+  → 按 v combineByKey 得到所有邻居 rank
+  → d(v)=收到的消息数
+  → 过滤 rank(v)<rank(u)，按 rank 排序，得到 F(v)
 ```
 
-`combineByKey` 在 map 侧合并部分邻接表。所有需要相同 key 相遇的阶段显式传入分区数。
-节点度数通过两次分布式 Join 附加，没有广播整个度数表；邻接集合也不回收至 Driver。
-最终 `sum` 只返回一个整数。目标集合用 `frozenset`，逐个候选成员测试，不物化交集结果。
+由于输入是简单图，每个原邻居恰发一条消息，故接收数量就是原图度数，不需要关联独立度数表。
+第二轮的度数必须在定向过滤前计算。两种构建方式产生相同 F(u)，只改变执行计划。
+每轮消息总量 O(m)，没有收集全局度数表或全图到 Driver。
 
-## 5. 四类优化开关
+代码对应 _degree_messages 和 _select_forward。过滤在排序前完成。
+保留节点 key 的 mapPartitions 标记 preservesPartitioning=True，随后的 filter 也保留分区。
+新版缓存 F(u)；旧版可同时缓存度数表和 F(u)。
 
-### 5.1 度数排序：degree / id
+## Partitioner 复用：只移动请求
 
-Wedge 的候选量为 `Σ C(d(u),2)`，高度节点按平方增长。
-Forward 的候选量为 `Σ C(d⁺(u),2)`。对度数排序的简单图，最大前向度有 O(√m) 上界，
-因此候选枚举的经典上界是 O(m√m)，而一般 Wedge 可以达到 O(mΔ)，Δ 为最大度。
-这些是逻辑候选规模/枚举界，不包含 Spark 调度、序列化、排序、分区与网络成本，不能直接当作耗时预测。
+聚合后的 F(u) 已按节点哈希分区。目标用 mapValues(frozenset) 生成，不改变 key 与 partitioner。
+请求从来源 u 改为目标 v，所以必须 partitionBy(p)。两边此时具有相同哈希分区器。
+PySpark 3.5.3 的 Join 可通过保留分区的 union/groupByKey 就地匹配，不再搬运目标邻接集合。
 
-上界的直观推导：u 的每个前向邻居度数至少为 d(u)，由全图度数和为 2m 可知
-`d⁺(u) <= min(d(u), 2m/d(u)) <= √(2m)`（d(u)>0）；又有 `Σd⁺(u)=m`，
-故 `ΣC(d⁺(u),2) <= m*√(2m)/2`。度数相同用 ID 打破平局，不影响上述度数不等式。
+这里仍有请求 Shuffle，以及前置的邻接聚合；不能称为零 Shuffle。
+改变键后不能虚假声明保留原 partitioner，否则会导致跨分区匹配遗漏。
+加盐把键改为 (v,salt)，因此自动走常规重新分区路径，复用开关此时不生效。
 
-度数排序需要额外 reduce 和 Join；ID 排序直接利用已规范化输入，可少执行这些步骤，但高 ID/低 ID 与度数相关时可能有大量候选。
+## 其他开关与代价
 
-### 5.2 Shuffle 优化：后缀裁剪
+| 开关 | 原理 | 交互与边界 |
+| --- | --- | --- |
+| degree/id | 度数+ID 或纯ID全序 | ID 模式不执行度数构建，construction 不生效 |
+| trim | 只发送目标 v 后面的 F(u) 后缀 | F(v) 全大于 v，裁剪不漏计 |
+| cache | MEMORY_AND_DISK 缓存复用 RDD | 每轮重建，退出释放；关闭时 Spark 仍可能复用 Shuffle 文件 |
+| skew | 不重叠候选切块，按 (v,(u+chunk)%salts) 分发 | 目标复制 salts 份；可能更慢，不能解决所有前置倾斜 |
+| partitions | 控制宽依赖分区数 | 太少会溢写，太多会增加短任务 |
 
-F(u) 已按全序排列。处理 `u->v` 时，F(v) 中所有节点都大于 v，
-所以 F(u) 中排在 v 及其之前的节点不可能出现在交集中，可以在发送前剔除。
+不裁剪时传输候选 ID 项数为 Σd⁺(u)²，裁剪后为 ΣC(d⁺(u),2)。
+逻辑项数不等于 Shuffle Records 的序列化批次数，更不等于字节数。
 
-- 不裁剪：每条边发送完整 F(u)，总探测项 `Σ d⁺(u)²`。
-- 裁剪：只发送 v 之后的后缀，总探测项 `Σ C(d⁺(u),2)`，空后缀不发送。
+## 已有实测与限制
 
-两种方式都通过邻居集合求交计数，结果一致。逻辑项数不是字节数：序列化、压缩、批处理和额外阶段都会影响实际 Shuffle。
-实验从 Spark Event Log 分别提取真实 Shuffle Read/Write。
-PySpark 会批量序列化 Python 对象，因此 Spark 日志里的 Shuffle Records 不一定等于逻辑 Wedge 数；
-本实验不把序列化批次数量当作候选数。
+| 同套、同配置实验 | legacy | optimized | 来源 |
+| --- | --- | --- | --- |
+| BA10k，4核4分区，中位耗时 | 3.4075 s | 1.8551 s | optimization/pilot/summary.csv |
+| 同配置任务/阶段 | 36 / 6 | 16 / 4 | 同上 |
+| BA100k，499,975边 | 8.3535 s | 4.5962 s | optimization/scale/summary.csv |
+| BA200k，999,975边 | 13.9960 s | 9.2648 s | 同上 |
+| Enron，183,831边 | 4.3822 s | 2.3139 s | 同上 |
 
-### 5.3 缓存：MEMORY_AND_DISK
+pilot 的 messages-only 为1.7724秒，略快于组合版，不能宣称两个优化的耗时收益总能叠加。
+候选规模有 O(m√m) 上界，但这不是 Spark 总耗时界。
+新版在过滤前仍需物化完整邻接/邻居 rank 列表，单点内存 O(d(u))；切块只限制最终请求。
+全部性能证据来自单机 local 模式，未做多机网络、容错或任意极高度节点验证。
 
-度数表在两次端点关联中复用；前向邻接表用于生成请求和目标，两者适合缓存。
-缓存由 `ForwardPlan` 管理，`finally`/上下文管理器确保正常和失败路径都会释放本算法持有的缓存。
-关闭缓存后 Spark 自身仍可能复用已有 Shuffle 文件，不能将该开关解释成“完全不复用任何计算”。
+## 统一入口
 
-所有算法共用同样的已清洗缓存输入；内部缓存每轮重新建立，避免拿热 Forward 与冷 Wedge 比较。
-缓存释放在计时之外，但在开始下一轮之前完成。
-
-### 5.4 负载划分：切块 + 加盐
-
-把较长候选后缀拆为不超过 `chunk_size` 个 ID 的片段，每片只发送到一个盐桶：
-
-```text
-request key = (target, (source + chunk_index) % salts)
-target F(target) -> 每个盐桶各复制一份
-```
-
-同一目标的大量请求可由多个分区处理，每份候选只被计数一次，因此不会重复计数。
-这个策略付出目标集合复制和更多记录的成本，所以默认关闭，必须通过消融评估。
-它限制单个请求大小，但不保证任意图的最优负载，也不能解决单个前向邻接表过大或前置 Join 的全部倾斜。
-
-BA 图检查自然度数倾斜；额外的 hotspot 图专门制造哈希冲突：K(80,240) 加右侧环，所有 ID 乘 8。
-该图的三角形数由构造直接得到 `80*240=19200`。8 分区时整数 key 集中到一个分区，
-适合观察加盐是否改变最终求交负载。报告明确标记为对抗性压力场景，不将其收益泛化到真实图。
-
-## 6. 实验设计与指标口径
-
-- 数据：random/BA 的 1,000 和 10,000 节点图，随机种子 42；同规模边数匹配为 `5*(n-5)`。
-- 真实数据：[SNAP ca-GrQc](https://snap.stanford.edu/data/ca-GrQc.html)，保留原始 gzip 和解压输入的 SHA256。
-- 基本对比：五张图上 Wedge vs 默认 Forward，4 核、8 分区。
-- 单因素消融：BA 10k 上分别关闭度数排序、后缀裁剪、缓存，或开启切块加盐。
-- 并行度：BA 10k 上 Wedge/Forward 各测 `local[1/2/4]`。
-- 分区数：BA 10k 的默认 Forward，4 核，分区 2/4/8/16。
-- 压力实验：hotspot，4 核8分区，加盐关闭/开启。
-
-总计 23 个配置，每个预热 1 次、测量 3 次，共 69 次正式计数。
-每次都与成员 A 串行算法核对。单元测试另用独立的三节点组合 oracle，避免只让两个相同错误的算法互相验证。
-
-计时边界：已清洗并缓存的边 RDD -> 算法全部必要变换 -> 最终计数返回；不含输入读取清洗与缓存释放。
-预处理时间单独保存。串行测量包含邻接表构建。所有算法时间是本次机器的实测值，不与成员 A 旧 CSV 跨机器拼接。
-
-- `serial_speedup = T_serial / T_algorithm`
-- `parallel_speedup(p) = T_same_algorithm(1) / T_same_algorithm(p)`
-- `parallel_efficiency(p) = parallel_speedup(p) / p`
-- 阶段任务倾斜：`max(task duration) / median(task duration)`，随后取一次运行中最差阶段；它可能受小任务噪声影响。
-- 逻辑负载：最终求交候选探测项按 portable_hash 分区后的 `max/mean`，用于解释结构，不等于真实耗时。
-
-`tasks.csv` 包含每个正式测量的任务时长、Shuffle 字节、spill 和成功状态。
-`stages.csv` 包含每阶段墙钟时间和任务差异。所有被执行的任务尝试都纳入字节汇总，失败任务不隐去。
-运行器验证应用结束及对应 Job 成功，缺失日志直接失败，不输出虚构的零开销。
-
-## 7. 测试与工程限制
-
-测试覆盖空图、单边、三角形、完全图、星形图、共享边、非连通图，
-负/大 ID、脏输入、1/3/5 分区，以及所有 16 种 `(ordering,trim,cache,skew)` 组合。
-强制 `chunk_size=1` 检查候选切片是否不重不漏，检查缓存释放，并对指标解析构造包含失败/未完成应用的日志。
-
-仍需诚实说明的边界：
-
-1. 目前完成的是本地 Spark 可复现实验，不代表多机生产集群表现。
-2. 最大实验图约 5 万条边，未做超大图内存上界或容错压力测试。
-3. 单个邻接表仍会在 worker 中物化；大规模极高度节点需进一步实现邻接块分布式求交。
-4. 后缀列表虽减少发送量，累计数据仍可能很大；加盐还会复制目标集合。
-5. 静态边列表不记录孤立节点；节点数口径是清洗后出现在有效边中的节点。
-
-## 8. 答辩可直接解释的重点
-
-**为什么不除以 3？** 全序使三角形 a<b<c 只在 a->b 求交时出现。
-
-**为什么按度数排序？** 把高成本的邻居对枚举尽量转移到较低度的前向集合，减少候选；代价是分布式度数关联。
-
-**为什么候选少了却可能更慢？** 额外 Join、Python 序列化、Shuffle 阶段和调度成本可能超过小图的计算节省。
-
-**为什么分区不是越多越好？** 分区更多能提高并发和分散负载，但会产生更多短任务、调度和 Shuffle 元数据成本。
-
-**优化有没有独立证据？** 单因素消融保持数据、核数、分区和计时边界一致，并同时报告时间、实际 Shuffle 和逻辑候选量。
-
-**为什么保留负收益？** 实验目标是研究适用条件，数据应决定结论。最终数值与分析见 [实测报告](../results/member_b/full/report.md)。
+python main.py 与 python -m src 复用现有算法。serial/all 有 Driver 本地有效边记录上限；
+wedge/forward 用 textFile 分布式读图。all 核对每次计数及清洗后的边数/节点数。
+ForwardPlan 构建也纳入算法计时，diagnostics 额外 action 单独计时。
+seconds、throughput_edges_per_second、serial_speedup 对接 A 的统一指标名；
+单次 CLI 没有1核参照，parallel_speedup/parallel_efficiency 置 null，使用 benchmark_parallel 获得配对结果。
+输出排他创建，失败不写成功 JSON。旧入口保留兼容。

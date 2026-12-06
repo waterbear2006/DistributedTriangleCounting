@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "input": "tests/fixtures/dirty_triangles.txt",
+  "algorithm": "serial",
+  "invalid_policy": "error",
+  "timing_scope": "algorithm from cleaned input; excludes warmup and cache release",
+  "parallel_metrics_note": "null: use benchmark_parallel for a matched local[1] baseline",
+  "forward_options": null,
+  "results": [
+    {
+      "triangles": 2,
+      "repeats": 3,
+      "warmups": 1,
+      "seconds": 5.599998985417187e-06,
+      "min_seconds": 5.49999822396785e-06,
+      "max_seconds": 6.199999916134402e-06,
+      "samples_seconds": [
+        6.199999916134402e-06,
+        5.599998985417187e-06,
+        5.49999822396785e-06
+      ],
+      "throughput_edges_per_second": 892857.3046210135,
+      "serial_speedup": 1.0,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "serial",
+      "master": null,
+      "partitions": 0,
+      "edges": 5,
+      "vertices": 4
+    }
+  ],
+  "serial_preprocessing_seconds": 0.004086099997948622
+}

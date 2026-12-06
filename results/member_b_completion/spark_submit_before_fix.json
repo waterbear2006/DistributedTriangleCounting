@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "input": "tests/fixtures/dirty_triangles.txt",
+  "algorithm": "forward",
+  "invalid_policy": "error",
+  "timing_scope": "algorithm from cleaned input; excludes warmup and cache release",
+  "parallel_metrics_note": "null: use benchmark_parallel for a matched local[1] baseline",
+  "forward_options": {
+    "partitions": 2,
+    "ordering": "degree",
+    "trim": true,
+    "cache": true,
+    "skew": false,
+    "salts": 4,
+    "chunk_size": 256,
+    "construction": "messages",
+    "reuse_partitioner": true
+  },
+  "results": [
+    {
+      "triangles": 2,
+      "repeats": 1,
+      "warmups": 0,
+      "seconds": 1.2875876090000133,
+      "min_seconds": 1.2875876090000133,
+      "max_seconds": 1.2875876090000133,
+      "samples_seconds": [
+        1.2875876090000133
+      ],
+      "throughput_edges_per_second": 3.883230907979286,
+      "serial_speedup": null,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "forward",
+      "master": "local[2]",
+      "partitions": 2,
+      "edges": 5,
+      "vertices": 4
+    }
+  ],
+  "spark_preprocessing_seconds": 2.1922217619999884,
+  "graph_statistics_seconds": 0.43305903299997794,
+  "spark_version": "3.5.3"
+}

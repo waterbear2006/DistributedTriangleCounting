@@ -1,0 +1,94 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/06 18:09:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2][Stage 0:=============================>                             (1 + 1) / 2]                                                                                {
+  "schema_version": 1,
+  "input": "tests/fixtures/dirty_triangles.txt",
+  "algorithm": "all",
+  "invalid_policy": "error",
+  "timing_scope": "algorithm from cleaned input; excludes warmup and cache release",
+  "parallel_metrics_note": "null: use benchmark_parallel for a matched local[1] baseline",
+  "forward_options": {
+    "partitions": 2,
+    "ordering": "degree",
+    "trim": true,
+    "cache": true,
+    "skew": false,
+    "salts": 4,
+    "chunk_size": 256,
+    "construction": "messages",
+    "reuse_partitioner": true
+  },
+  "results": [
+    {
+      "triangles": 2,
+      "repeats": 3,
+      "warmups": 1,
+      "seconds": 3.1319999997947434e-06,
+      "min_seconds": 3.0359999998452736e-06,
+      "max_seconds": 3.88000000040023e-06,
+      "samples_seconds": [
+        3.88000000040023e-06,
+        3.1319999997947434e-06,
+        3.0359999998452736e-06
+      ],
+      "throughput_edges_per_second": 1596424.0103217359,
+      "serial_speedup": 1.0,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "serial",
+      "master": null,
+      "partitions": 0,
+      "edges": 5,
+      "vertices": 4
+    },
+    {
+      "triangles": 2,
+      "repeats": 3,
+      "warmups": 1,
+      "seconds": 0.9001099700000026,
+      "min_seconds": 0.8892979320000016,
+      "max_seconds": 0.9141309140000011,
+      "samples_seconds": [
+        0.9141309140000011,
+        0.8892979320000016,
+        0.9001099700000026
+      ],
+      "throughput_edges_per_second": 5.554876811330049,
+      "serial_speedup": 3.4795748343891075e-06,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "wedge",
+      "master": "local[2]",
+      "partitions": 2,
+      "edges": 5,
+      "vertices": 4
+    },
+    {
+      "triangles": 2,
+      "repeats": 3,
+      "warmups": 1,
+      "seconds": 1.0665312909999969,
+      "min_seconds": 1.0614474630000004,
+      "max_seconds": 1.1674235070000023,
+      "samples_seconds": [
+        1.0665312909999969,
+        1.0614474630000004,
+        1.1674235070000023
+      ],
+      "throughput_edges_per_second": 4.6880949881104,
+      "serial_speedup": 2.936622700359902e-06,
+      "parallel_speedup": null,
+      "parallel_efficiency": null,
+      "algorithm": "forward",
+      "master": "local[2]",
+      "partitions": 2,
+      "edges": 5,
+      "vertices": 4
+    }
+  ],
+  "serial_preprocessing_seconds": 0.009993664999999652,
+  "spark_preprocessing_seconds": 2.210336570000001,
+  "graph_statistics_seconds": 0.508529308,
+  "spark_version": "3.5.3"
+}

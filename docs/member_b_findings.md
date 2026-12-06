@@ -1,5 +1,9 @@
 # 成员 B 实验结论与答辩摘要
 
+> 历史范围：本页仅分析初始 `results/member_b/full` 的23个配置，“默认 Forward”指当时的 legacy。
+> 当前默认已升级为 Messages + Partitioner 复用，最大已测999,975条边；最新原理见
+> [member_b_design.md](member_b_design.md)，后续结果见 [优化汇总](../results/optimization/all_summary.csv)。
+
 本页解释已经实际完成的实验，不包含预计结果。原始记录和自动生成的完整表格见
 [正式实验报告](../results/member_b/full/report.md)，复现步骤见 [README](../README.md)。
 
